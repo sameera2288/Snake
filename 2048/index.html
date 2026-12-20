@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf8ef" />
+    <title>2048 - PLAYBOX</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">PLAYBOX · PUZZLE</p>
+            <h1>2048</h1>
+          </div>
+          <div class="score-group" aria-label="Scores">
+            <div class="score-card">
+              <span>Score</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="score-card best-card">
+              <span>Best</span>
+              <strong id="best-score">0</strong>
+            </div>
+          </div>
+        </div>
+        <div class="intro-row">
+          <p>Join the numbers, reach <strong>2048</strong>!</p>
+          <div class="game-actions">
+            <button class="button button-light" id="restart" type="button">Restart</button>
+            <button class="button button-primary" id="new-game" type="button">New Game</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="board-wrap" aria-label="2048 game">
+        <div class="board" id="board" role="grid" aria-label="2048 game board"></div>
+        <div class="game-overlay" id="game-overlay" hidden>
+          <div class="overlay-card">
+            <span class="overlay-spark" aria-hidden="true">✦</span>
+            <h2 id="overlay-title"></h2>
+            <p id="overlay-message"></p>
+            <div class="overlay-actions">
+              <button class="button button-primary" id="continue-game" type="button" hidden>Keep playing</button>
+              <button class="button button-light" id="overlay-restart" type="button">Try again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="controls-hint">
+        <span aria-hidden="true">⌨</span> Use <strong>← ↑ → ↓</strong> or <strong>W A S D</strong> to move
+        <span class="hint-divider">·</span>
+        <span aria-hidden="true">↗</span> Swipe on the board to play
+      </p>
+      <p class="game-note"><strong>How to play:</strong> Swipe or use arrow keys/WASD to slide. Matching tiles merge once (2 + 2 = 4). A 2 (usually) or 4 spawns after every valid move. Reach 2048 to win, or keep going for a high score; the run ends when the board is full with no merges.</p>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

@@ -23,6 +23,7 @@ export const GAMES = [
     description: 'Slide, combine and build your way to the next big tile.',
     icon: 'tiles',
     accent: 'gold',
+    frameUrl: '2048/index.html',
   },
   {
     id: 'block-puzzle',
