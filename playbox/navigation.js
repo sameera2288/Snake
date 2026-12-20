@@ -1,7 +1,7 @@
 export function renderNavigation() {
   return `
     <header class="topbar">
-      <a class="brand" href="/" aria-label="PLAYBOX home">
+      <a class="brand" href="${import.meta.env.BASE_URL}" aria-label="PLAYBOX home">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
         <span>PLAYBOX</span>
       </a>
@@ -13,6 +13,7 @@ export function renderNavigation() {
         <a class="nav-link" href="#games" data-section="games">All Games</a>
         <a class="nav-link" href="#favorites" data-section="favorites">Favorites</a>
         <a class="nav-link" href="#recent" data-section="recent">Recently Played</a>
+        <a class="nav-link mobile-studio-link" href="#theme-studio" data-section="theme-studio">Theme Studio</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" type="button" data-action="search" aria-label="Search games">

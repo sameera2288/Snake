@@ -6,7 +6,7 @@ import { createRenderer } from './renderer.js';
 import { THEMES, THEME_BY_ID, applyThemeCss } from './themes.js';
 import { prefs, setPrefs } from './settings.js';
 import { sound } from './sound.js';
-import { submitScore, getTopScores } from '/star-sdk/v1/leaderboard.js';
+import { submitScore, getTopScores } from './star-sdk/v1/leaderboard.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY_DIR = {

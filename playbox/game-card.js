@@ -15,7 +15,7 @@ export function renderGameCard(game, favorite = false) {
     <article class="game-card" data-game-id="${game.id}" data-category="${game.category}">
       <div class="game-art accent-${game.accent}">
         ${illustration(game)}
-        ${game.existing ? '<span class="existing-badge">Playable soon</span>' : '<span class="soon-badge">Coming soon</span>'}
+        ${game.frameUrl ? '<span class="existing-badge">Ready to play</span>' : '<span class="soon-badge">Coming soon</span>'}
       </div>
       <div class="game-card-body">
         <div class="game-card-heading">
@@ -28,8 +28,8 @@ export function renderGameCard(game, favorite = false) {
           </button>
         </div>
         <p>${game.description}</p>
-        <button class="play-btn" type="button" data-play="${game.id}" ${game.existing ? '' : 'aria-disabled="true"'}>
-          <span>${game.existing ? 'Preview Player' : 'Coming soon'}</span>
+        <button class="play-btn" type="button" data-play="${game.id}" ${game.frameUrl ? '' : 'disabled'}>
+          <span>${game.frameUrl ? 'Play game' : 'Coming soon'}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
         </button>
       </div>

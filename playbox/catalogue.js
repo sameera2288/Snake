@@ -6,7 +6,7 @@ export const GAMES = [
     description: 'Chase snacks, grow longer and dodge every tight turn.',
     icon: 'snake',
     accent: 'lime',
-    existing: true,
+    frameUrl: 'snake.html',
   },
   {
     id: 'tic-tac-toe',

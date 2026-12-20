@@ -1,4 +1,13 @@
-import { APPEARANCE_KEY, COLOR_THEME_KEY, THEME_VALUES } from './themes.js';
+import {
+  APPEARANCE_KEY,
+  APPEARANCES,
+  COLOR_THEME_KEY,
+  COLOR_THEMES,
+  THEME_VALUES,
+} from './themes.js';
+
+const DEFAULT_APPEARANCE = 'system';
+const DEFAULT_COLOR_THEME = 'candy-pop';
 
 function readStored(key, fallback) {
   try {
@@ -9,18 +18,32 @@ function readStored(key, fallback) {
 }
 
 export function getInitialPreferences() {
+  const savedAppearance = readStored(APPEARANCE_KEY, DEFAULT_APPEARANCE);
+  const savedColorTheme = readStored(COLOR_THEME_KEY, DEFAULT_COLOR_THEME);
   return {
-    appearance: readStored(APPEARANCE_KEY, 'system'),
-    colorTheme: readStored(COLOR_THEME_KEY, 'candy-pop'),
+    appearance: APPEARANCES.includes(savedAppearance) ? savedAppearance : DEFAULT_APPEARANCE,
+    colorTheme: COLOR_THEMES.some((theme) => theme.id === savedColorTheme)
+      ? savedColorTheme
+      : DEFAULT_COLOR_THEME,
   };
 }
 
 export function saveAppearance(value) {
-  localStorage.setItem(APPEARANCE_KEY, value);
+  try {
+    localStorage.setItem(APPEARANCE_KEY, value);
+  } catch {
+    return false;
+  }
+  return true;
 }
 
 export function saveColorTheme(value) {
-  localStorage.setItem(COLOR_THEME_KEY, value);
+  try {
+    localStorage.setItem(COLOR_THEME_KEY, value);
+  } catch {
+    return false;
+  }
+  return true;
 }
 
 export function resolvedAppearance(appearance) {

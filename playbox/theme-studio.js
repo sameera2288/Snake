@@ -45,7 +45,7 @@ export function renderThemeStudio(currentAppearance, currentTheme) {
             <div>
               <span class="preview-label">YOUR NEXT GAME</span>
               <h3>Ready, Player?</h3>
-              <div class="preview-button">Explore Games</div>
+              <span class="preview-caption">Theme colors in action</span>
             </div>
             <div class="preview-tiles">
               <span class="preview-tile pink">♥</span>

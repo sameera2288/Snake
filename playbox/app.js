@@ -203,11 +203,11 @@ app.addEventListener('click', (event) => {
   if (playButton) {
     const id = playButton.dataset.play;
     const game = GAMES.find((item) => item.id === id);
-    if (!game.existing) return;
+    if (!game || !game.frameUrl) return;
     recents = [id, ...recents.filter((item) => item !== id)].slice(0, 8);
     writeList(RECENTS_KEY, recents);
     refreshRecents();
-    window.location.href = `/player.html?game=${encodeURIComponent(id)}`;
+    window.location.href = `${import.meta.env.BASE_URL}player.html?game=${encodeURIComponent(id)}`;
   }
 });
 

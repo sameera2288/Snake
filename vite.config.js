@@ -1,13 +1,25 @@
 import { resolve } from 'node:path';
+import { rename } from 'node:fs/promises';
 import { defineConfig } from 'vite';
 
-function playboxHomepage() {
+function playboxHomepage(base) {
   return {
     name: 'playbox-homepage',
+    async writeBundle(options) {
+      const output = resolve(options.dir || 'dist');
+      await rename(resolve(output, 'index.html'), resolve(output, 'snake.html'));
+      await rename(resolve(output, 'playbox.html'), resolve(output, 'index.html'));
+    },
     configureServer(server) {
       server.middlewares.use((request, _response, next) => {
-        if (request.url === '/' || request.url?.startsWith('/?')) {
-          request.url = `/playbox.html${request.url === '/' ? '' : request.url.slice(1)}`;
+        const url = request.url || '';
+        const basePath = base === '/' ? '' : base.replace(/\/$/, '');
+        const pagePath = `${basePath}/`;
+
+        if (url === `${basePath}/snake.html` || url.startsWith(`${basePath}/snake.html?`)) {
+          request.url = url.replace(`${basePath}/snake.html`, `${basePath}/index.html`);
+        } else if (url === pagePath || url.startsWith(`${pagePath}?`)) {
+          request.url = `/playbox.html${url.slice(pagePath.length)}`;
         }
         next();
       });
@@ -15,15 +27,23 @@ function playboxHomepage() {
   };
 }
 
-export default defineConfig({
-  plugins: [playboxHomepage()],
-  build: {
-    rollupOptions: {
-      input: {
-        playbox: resolve(import.meta.dirname, 'playbox.html'),
-        player: resolve(import.meta.dirname, 'player.html'),
-        snake: resolve(import.meta.dirname, 'index.html'),
+export default defineConfig(({ command, mode }) => {
+  // Change PLAYBOX_BASE when deploying to a repository with a different name.
+  const base = process.env.PLAYBOX_BASE || (
+    command === 'serve' && mode === 'development' ? '/' : '/Snake/'
+  );
+
+  return {
+    base,
+    plugins: [playboxHomepage(base)],
+    build: {
+      rollupOptions: {
+        input: {
+          index: resolve(import.meta.dirname, 'playbox.html'),
+          player: resolve(import.meta.dirname, 'player.html'),
+          snake: resolve(import.meta.dirname, 'index.html'),
+        },
       },
     },
-  },
+  };
 });

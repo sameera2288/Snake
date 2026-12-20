@@ -1,6 +1,6 @@
 // Audio through Star's SDK only. Music is a synthesized chiptune loop (no
 // audio file needed). Music and SFX are gated by separate prefs and volumes.
-import { createStarAudio } from '/star-sdk/audio.js';
+import { createStarAudio } from './star-sdk/audio.js';
 import { prefs } from './settings.js';
 
 const MUSIC_ID = 'bgm.arcade';
