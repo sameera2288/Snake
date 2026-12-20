@@ -26,6 +26,15 @@ export const GAMES = [
     frameUrl: '2048/index.html',
   },
   {
+    id: 'mahjong',
+    title: 'Mahjong Solitaire',
+    category: 'Puzzle',
+    description: 'Uncover the turtle board by matching free pairs of tiles.',
+    icon: 'mahjong',
+    accent: 'jade',
+    frameUrl: 'mahjong/index.html',
+  },
+  {
     id: 'block-puzzle',
     title: 'Block Puzzle',
     category: 'Puzzle',

@@ -3,6 +3,7 @@ function illustration(game) {
     snake: '<span class="mini-snake"><i></i><i></i><i></i><b></b></span>',
     grid: '<span class="grid-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>',
     tiles: '<span class="tile-art"><i>2</i><i>4</i><i>8</i><i>16</i></span>',
+    mahjong: '<span class="mahjong-art"><i>萬</i><i>竹</i><i>中</i></span>',
     blocks: '<span class="block-art"><i></i><i></i><i></i><i></i><i></i></span>',
     bricks: '<span class="brick-art"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span>',
     cards: '<span class="card-art"><i>★</i><i>◆</i><i>♥</i></span>',

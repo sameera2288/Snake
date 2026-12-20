@@ -93,6 +93,7 @@ main { overflow: visible; }
 .accent-violet { background: linear-gradient(135deg, #c3afff, #8069d8); }
 .accent-blue { background: linear-gradient(135deg, #83d4ff, #5874d9); }
 .accent-pink { background: linear-gradient(135deg, #ffc1dc, #da7fd8); }
+.accent-jade { background: linear-gradient(135deg, #c0e8c7, #62ad83); }
 .existing-badge, .soon-badge { position: absolute; left: 12px; top: 12px; padding: 7px 9px; border-radius: 8px; background: rgba(255,255,255,.88); color: #2d2740; font-size: 10px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; }
 .soon-badge { background: rgba(45,39,64,.78); color: #fff; }
 .game-card-body { padding: 18px; }
@@ -117,6 +118,9 @@ main { overflow: visible; }
 .grid-art i { border-radius: 10px; background: rgba(255,255,255,.9); box-shadow: inset 0 -5px 0 rgba(80,40,100,.1); } .grid-art i:nth-child(1), .grid-art i:nth-child(5), .grid-art i:nth-child(9) { background: #ffe45e; }
 .tile-art { display: grid; grid-template-columns: repeat(2, 70px); gap: 7px; transform: rotate(-4deg); }
 .tile-art i { height: 70px; display: grid; place-items: center; border-radius: 12px; background: #fff8dd; color: #9b6a24; font-size: 24px; font-style: normal; box-shadow: 0 6px 0 rgba(155,106,36,.12); } .tile-art i:nth-child(2), .tile-art i:nth-child(3) { background: #f0be5b; color: #fff; }
+.mahjong-art { display: flex; gap: 7px; transform: rotate(-7deg); }
+.mahjong-art i { width: 58px; height: 82px; display: grid; place-items: center; border: 3px solid #e8dfc7; border-radius: 11px; background: #fffdf3; color: #28664d; font-size: 28px; font-style: normal; font-weight: 900; box-shadow: 0 7px 0 rgba(31,83,60,.2); }
+.mahjong-art i:nth-child(2) { transform: translateY(-10px); color: #c1493e; }
 .block-art { width: 150px; height: 120px; position: relative; }
 .block-art i { position: absolute; width: 48px; height: 48px; border-radius: 8px; background: #fff; box-shadow: 0 6px 0 rgba(80,60,150,.12); } .block-art i:nth-child(1) { left: 6px; top: 56px; } .block-art i:nth-child(2) { left: 54px; top: 56px; } .block-art i:nth-child(3) { left: 102px; top: 56px; } .block-art i:nth-child(4) { left: 54px; top: 8px; background: #ffe063; } .block-art i:nth-child(5) { left: 102px; top: 8px; background: #ff86bd; }
 .brick-art { width: 150px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; position: relative; }

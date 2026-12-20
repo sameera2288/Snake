@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#174d3d" />
+    <title>Mahjong Solitaire - PLAYBOX</title>
+  </head>
+  <body>
+    <main class="mahjong-app">
+      <header class="mahjong-header">
+        <div class="brand-block">
+          <p class="eyebrow">PLAYBOX · SOLITAIRE</p>
+          <h1>Mahjong <span>Solitaire</span></h1>
+          <p class="subtitle">Uncover the turtle. Match every pair.</p>
+        </div>
+        <div class="stats" aria-label="Game status">
+          <div class="stat"><span>Tiles left</span><strong id="remaining">144</strong></div>
+          <div class="stat"><span>Time</span><strong id="timer">00:00</strong></div>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Game controls">
+        <div class="primary-actions">
+          <button type="button" class="action-button primary" id="new-game">New Game</button>
+          <button type="button" class="action-button" id="restart">Restart</button>
+        </div>
+        <div class="secondary-actions">
+          <button type="button" class="action-button" id="hint">Hint</button>
+          <button type="button" class="action-button" id="undo">Undo</button>
+          <button type="button" class="action-button" id="shuffle">Shuffle</button>
+          <button type="button" class="action-button" id="pause" aria-pressed="false">Pause</button>
+        </div>
+      </section>
+
+      <section class="theme-panel" aria-labelledby="theme-title">
+        <div class="theme-heading">
+          <div><p class="eyebrow">Make it yours</p><h2 id="theme-title">Theme Studio</h2></div>
+          <span id="active-theme-label">Ancient Dynasty</span>
+        </div>
+        <div class="theme-choices" id="theme-choices" role="group" aria-label="Choose a Mahjong theme"></div>
+      </section>
+
+      <section class="board-card" aria-label="Mahjong Solitaire board">
+        <div class="board-scroll" id="board-scroll" tabindex="0" aria-label="Scrollable Mahjong board">
+          <div class="board-stage" id="board" aria-label="144 tile Turtle layout"></div>
+        </div>
+        <div class="game-message" id="game-message" role="status" aria-live="polite">
+          <div class="message-card">
+            <span class="message-icon" aria-hidden="true">✦</span>
+            <h2 id="message-title"></h2>
+            <p id="message-text"></p>
+            <button type="button" class="action-button primary" id="message-action"></button>
+          </div>
+        </div>
+      </section>
+
+      <p class="help"><strong>How to play:</strong> Match identical free tiles. A tile is free when it is uncovered and at least one side is open. Use the arrow keys to move between tiles, Enter or Space to select, and Escape to clear your selection.</p>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
