@@ -1,0 +1,134 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #233149;
+  background: #f5f7fb;
+  font-synthesis: none;
+  --surface: #fff;
+  --surface-soft: #f0f3f9;
+  --ink: #233149;
+  --muted: #748198;
+  --line: #dce3ee;
+  --strong-line: #71819a;
+  --accent: #6658d3;
+  --accent-soft: #e8e5ff;
+  --related: #f0efff;
+  --match: #d8f3e7;
+  --error: #ffe3e5;
+  --shadow: 0 18px 55px #26355712;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: var(--surface-soft); color: var(--ink); }
+button, select { font: inherit; }
+button { color: inherit; }
+.sudoku-app { width: min(1120px, 100%); margin: 0 auto; padding: 28px clamp(14px, 4vw, 38px) 42px; }
+.sudoku-header { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 16px; margin-bottom: 26px; }
+.brand-link { justify-self: start; color: var(--accent); text-decoration: none; font: 700 15px 'Space Grotesk', sans-serif; letter-spacing: .12em; }
+.title-block { text-align: center; }
+.eyebrow { margin: 0 0 4px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+h1, h2 { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.05em; }
+.subtitle { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.game-stats { justify-self: end; display: flex; gap: 10px; }
+.game-stats div { min-width: 78px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.game-stats span, .game-stats strong { display: block; }
+.game-stats span { color: var(--muted); font-size: 11px; }
+.game-stats strong { margin-top: 2px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.setup-bar { display: flex; align-items: end; gap: 12px; padding: 16px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.setup-bar label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+select { min-width: 154px; padding: 10px 32px 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.button { min-height: 40px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; font-weight: 600; transition: background .15s, border-color .15s, transform .15s; }
+.button:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.button:active:not(:disabled) { transform: scale(.97); }
+.button:disabled { opacity: .44; cursor: not-allowed; }
+.button-primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+.button-primary:hover:not(:disabled) { background: #5547c2; color: #fff; }
+.setup-bar .button { margin-left: auto; }
+.game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; align-items: start; }
+.board-panel, .controls-panel { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.board-scroll { max-width: 100%; overflow: auto; overscroll-behavior: contain; }
+.sudoku-board { --cell-size: min(6.3vw, 53px); display: grid; grid-template-columns: repeat(var(--size), var(--cell-size)); grid-template-rows: repeat(var(--size), var(--cell-size)); width: max-content; margin: auto; border: 2px solid var(--strong-line); background: var(--surface); }
+.sudoku-board[data-size="4"] { --cell-size: min(13vw, 68px); }
+.sudoku-board[data-size="6"] { --cell-size: min(10vw, 60px); }
+.sudoku-board[data-size="12"] { --cell-size: min(5.5vw, 43px); }
+.sudoku-board[data-size="16"] { --cell-size: min(4.3vw, 34px); }
+.sudoku-board[data-size="25"] { --cell-size: 30px; }
+.sudoku-cell { position: relative; display: grid; place-items: center; min-width: 0; padding: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); font-size: clamp(11px, 1.8vw, 19px); cursor: pointer; user-select: none; }
+.sudoku-board[data-size="12"] .sudoku-cell, .sudoku-board[data-size="16"] .sudoku-cell, .sudoku-board[data-size="25"] .sudoku-cell { font-size: clamp(10px, 1.3vw, 15px); }
+.sudoku-board[data-size="25"] .sudoku-cell { font-size: 12px; }
+.sudoku-cell.box-right { border-right: 2px solid var(--strong-line); }
+.sudoku-cell.box-bottom { border-bottom: 2px solid var(--strong-line); }
+.sudoku-cell.clue { background: var(--surface-soft); color: var(--ink); font-weight: 700; }
+.sudoku-cell.entry { color: var(--accent); font-weight: 700; }
+.sudoku-cell.related { background: var(--related); }
+.sudoku-cell.matching { background: var(--match); }
+.sudoku-cell.conflict { z-index: 1; background: var(--error); color: #c3394b; box-shadow: inset 0 0 0 2px #e66370; }
+.sudoku-cell.selected { z-index: 2; background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.sudoku-cell:focus-visible { z-index: 3; outline: 3px solid #f0a92e; outline-offset: -3px; }
+.candidates { display: grid; grid-template-columns: repeat(5, 1fr); align-content: center; justify-items: center; width: 100%; height: 100%; color: var(--muted); font-size: clamp(6px, .7vw, 9px); line-height: 1; }
+.board-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 2px 0; color: var(--muted); font-size: 12px; }
+.mistake-setting { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.mistake-setting input { accent-color: var(--accent); }
+.controls-panel { display: grid; gap: 12px; }
+.control-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.control-row .button { padding-inline: 8px; }
+.number-pad { display: grid; grid-template-columns: repeat(var(--pad-cols, 3), minmax(0, 1fr)); gap: 7px; }
+.number-button { min-width: 0; height: 44px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); color: var(--ink); font-size: 17px; font-weight: 700; cursor: pointer; }
+.number-button:hover:not(:disabled), .number-button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.number-button:disabled { opacity: .35; cursor: not-allowed; }
+.button-hint { color: var(--accent); }
+.keyboard-help { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.completion, .pause-screen { position: fixed; z-index: 10; inset: 0; display: grid; place-items: center; padding: 18px; background: #17243b91; backdrop-filter: blur(5px); }
+.completion[hidden], .pause-screen[hidden] { display: none; }
+.completion-card { width: min(380px, 100%); padding: 34px 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
+.completion-card h2 { margin: 5px 0 8px; }
+.completion-card p { color: var(--muted); }
+.completion-card .button { margin-top: 8px; }
+.completion-spark { color: var(--accent); font-size: 30px; }
+
+@media (min-width: 1000px) {
+  .sudoku-board[data-size="25"] { --cell-size: 28px; }
+}
+@media (max-width: 760px) {
+  .sudoku-app { padding-top: 16px; }
+  .sudoku-header { grid-template-columns: auto 1fr; gap: 9px; margin-bottom: 16px; }
+  .title-block { text-align: left; }
+  .game-stats { grid-column: 1 / -1; justify-self: stretch; justify-content: flex-end; }
+  .setup-bar { flex-wrap: wrap; padding: 12px; }
+  .setup-bar label { flex: 1 1 130px; }
+  select { min-width: 0; width: 100%; }
+  .setup-bar .button { margin-left: auto; }
+  .game-layout { grid-template-columns: 1fr; }
+  .board-panel { padding: 10px; }
+  .sudoku-board { margin-left: 0; }
+  .controls-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .number-pad { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .number-button { height: 38px; }
+  .button-hint, .keyboard-help { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+  .sudoku-board[data-size="9"] { --cell-size: 9.2vw; }
+  .sudoku-board[data-size="12"] { --cell-size: 8vw; }
+  .sudoku-board[data-size="16"] { --cell-size: 7vw; }
+  .sudoku-board[data-size="25"] { --cell-size: 27px; }
+  .number-pad { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .game-stats div { min-width: 70px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appearance="light"]) {
+    color-scheme: dark;
+    --surface: #20293a;
+    --surface-soft: #171f2d;
+    --ink: #e8edf7;
+    --muted: #a4afc2;
+    --line: #3a465b;
+    --strong-line: #71809a;
+    --accent: #a49bff;
+    --accent-soft: #39365d;
+    --related: #2a304a;
+    --match: #254439;
+    --error: #512e3a;
+    --shadow: 0 18px 55px #00000028;
+  }
+}

@@ -44,6 +44,7 @@ export default defineConfig(({ command, mode }) => {
           snake: resolve(import.meta.dirname, 'index.html'),
           game2048: resolve(import.meta.dirname, '2048/index.html'),
           mahjong: resolve(import.meta.dirname, 'mahjong/index.html'),
+          sudoku: resolve(import.meta.dirname, 'sudoku/index.html'),
         },
       },
     },

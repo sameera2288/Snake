@@ -35,6 +35,15 @@ export const GAMES = [
     frameUrl: 'mahjong/index.html',
   },
   {
+    id: 'sudoku',
+    title: 'Sudoku',
+    category: 'Puzzle',
+    description: 'Fill the grid, sharpen your focus and choose from six sizes.',
+    icon: 'grid',
+    accent: 'violet',
+    frameUrl: 'sudoku/index.html',
+  },
+  {
     id: 'block-puzzle',
     title: 'Block Puzzle',
     category: 'Puzzle',

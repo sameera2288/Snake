@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta name="description" content="Play Sudoku in six grid sizes, from Mini to Super Giant." />
+    <title>Sudoku - PLAYBOX</title>
+  </head>
+  <body>
+    <main class="sudoku-app">
+      <header class="sudoku-header">
+        <a class="brand-link" id="arcade-link" href="#" target="_top" aria-label="Back to PLAYBOX">PLAYBOX</a>
+        <div class="title-block">
+          <p class="eyebrow">PLAYBOX · PUZZLE</p>
+          <h1>Sudoku</h1>
+          <p class="subtitle">A little focus goes a long way.</p>
+        </div>
+        <div class="game-stats" aria-label="Game status">
+          <div><span>Time</span><strong id="timer">00:00</strong></div>
+          <div><span>Mistakes</span><strong id="mistakes">0</strong></div>
+        </div>
+      </header>
+
+      <section class="setup-bar" aria-label="Puzzle settings">
+        <label>Grid size
+          <select id="grid-size">
+            <option value="4">Mini · 4×4</option>
+            <option value="6">Small · 6×6</option>
+            <option value="9" selected>Classic · 9×9</option>
+            <option value="12">Large · 12×12</option>
+            <option value="16">Giant · 16×16</option>
+            <option value="25">Super Giant · 25×25</option>
+          </select>
+        </label>
+        <label>Difficulty
+          <select id="difficulty">
+            <option>Easy</option><option selected>Medium</option><option>Hard</option><option>Expert</option>
+          </select>
+        </label>
+        <button class="button button-primary" id="new-game" type="button">New game</button>
+      </section>
+
+      <div class="game-layout">
+        <section class="board-panel" aria-label="Sudoku puzzle">
+          <div class="board-scroll" id="board-scroll" tabindex="0" aria-label="Scrollable Sudoku board">
+            <div class="sudoku-board" id="board" role="grid" aria-label="Sudoku board"></div>
+          </div>
+          <div class="board-footer">
+            <label class="mistake-setting"><input type="checkbox" id="auto-mistakes" checked /> Highlight mistakes</label>
+            <span id="save-status" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+
+        <aside class="controls-panel" aria-label="Sudoku controls">
+          <div class="control-row">
+            <button type="button" class="button" id="undo" aria-label="Undo">↶ Undo</button>
+            <button type="button" class="button" id="redo" aria-label="Redo">↷ Redo</button>
+          </div>
+          <div class="control-row">
+            <button type="button" class="button" id="notes" aria-pressed="false">✎ Notes off</button>
+            <button type="button" class="button" id="erase">Erase</button>
+          </div>
+          <div class="number-pad" id="number-pad" role="group" aria-label="Choose a number"></div>
+          <button type="button" class="button button-hint" id="hint">✦ Hint</button>
+          <div class="control-row">
+            <button type="button" class="button" id="pause">Pause</button>
+            <button type="button" class="button" id="restart">Restart</button>
+          </div>
+          <p class="keyboard-help">Keyboard: arrows to move, 1–9 / A–P to enter, N for notes, Delete to erase, Ctrl+Z to undo.</p>
+        </aside>
+      </div>
+
+      <section class="completion" id="completion" hidden role="dialog" aria-modal="true" aria-labelledby="completion-title">
+        <div class="completion-card">
+          <span class="completion-spark" aria-hidden="true">✦</span>
+          <h2 id="completion-title">Puzzle complete!</h2>
+          <p id="completion-summary"></p>
+          <p id="best-time"></p>
+          <button type="button" class="button button-primary" id="completion-new-game">Play another</button>
+        </div>
+      </section>
+      <section class="pause-screen" id="pause-screen" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="completion-card">
+          <h2 id="pause-title">Paused</h2>
+          <p>Your puzzle is right where you left it.</p>
+          <button type="button" class="button button-primary" id="resume">Resume</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
