@@ -44,6 +44,15 @@ export const GAMES = [
     frameUrl: 'sudoku/index.html',
   },
   {
+    id: 'jigsaw',
+    title: 'Jigsaw Puzzle',
+    category: 'Puzzle',
+    description: 'Unwind with colorful pictures and satisfying interlocking pieces.',
+    icon: 'cards',
+    accent: 'blue',
+    frameUrl: 'jigsaw/index.html',
+  },
+  {
     id: 'block-puzzle',
     title: 'Block Puzzle',
     category: 'Puzzle',

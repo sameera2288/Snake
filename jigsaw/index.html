@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9f1f3" />
+    <meta name="description" content="A relaxing jigsaw puzzle game with bundled artwork and five difficulty levels." />
+    <title>Jigsaw Puzzle - PLAYBOX</title>
+  </head>
+  <body>
+    <main class="jigsaw-app">
+      <header class="jigsaw-header">
+        <a class="brand-link" id="arcade-link" href="#">PLAYBOX</a>
+        <div class="title-block">
+          <p class="eyebrow">PLAYBOX · UNWIND</p>
+          <h1>Jigsaw Puzzle</h1>
+          <p class="subtitle">A little picture, a little peace.</p>
+        </div>
+        <div class="game-stats" aria-label="Puzzle status">
+          <div><span>Time</span><strong id="timer">00:00</strong></div>
+          <div><span>Moves</span><strong id="moves">0</strong></div>
+          <div><span>Placed</span><strong id="progress">0 / 12</strong></div>
+        </div>
+      </header>
+
+      <section id="gallery-screen" class="gallery-screen" aria-labelledby="gallery-title">
+        <div class="gallery-heading">
+          <div><p class="eyebrow">CHOOSE YOUR SCENE</p><h2 id="gallery-title">Pick a picture</h2></div>
+          <label class="setup-choice">Difficulty
+            <select id="difficulty">
+              <option value="beginner">Beginner · 12 pieces</option>
+              <option value="easy">Easy · 24 pieces</option>
+              <option value="medium" selected>Medium · 48 pieces</option>
+              <option value="hard">Hard · 96 pieces</option>
+              <option value="expert">Expert · 150 pieces</option>
+            </select>
+          </label>
+        </div>
+        <div class="gallery-filters">
+          <label>Category
+            <select id="category-filter"><option value="all">All scenes</option></select>
+          </label>
+          <label>Image format
+            <select id="format-filter">
+              <option value="all">Any format</option>
+              <option value="square">Square</option>
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+        </div>
+        <div class="image-gallery" id="image-gallery" aria-label="Puzzle images"></div>
+        <div class="gallery-footer">
+          <p id="selection-label" aria-live="polite">Choose a picture to begin.</p>
+          <button type="button" class="button button-primary" id="start-puzzle" disabled>Start puzzle</button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="game-screen" hidden aria-label="Jigsaw workspace">
+        <div class="toolbar">
+          <div class="picture-label"><strong id="picture-title"></strong><span id="difficulty-label"></span></div>
+          <div class="toolbar-actions">
+            <button type="button" class="button" id="reference-toggle" aria-pressed="false">Show reference</button>
+            <button type="button" class="button" id="shuffle-pieces">Shuffle</button>
+            <button type="button" class="button" id="restart-puzzle">Restart</button>
+            <button type="button" class="button" id="new-puzzle">New puzzle</button>
+          </div>
+        </div>
+        <div class="reference-wrap" id="reference-wrap" hidden>
+          <img id="reference-image" alt="Reference picture for this puzzle" />
+        </div>
+        <div class="workspace-scroll" id="workspace-scroll">
+          <canvas id="puzzle-canvas" aria-label="Puzzle board and piece tray. Drag pieces to assemble the picture."></canvas>
+        </div>
+        <p class="workspace-help">Drag a piece onto its matching place. Pieces snap into the picture when they are close.</p>
+      </section>
+
+      <section id="completion" class="completion" hidden role="dialog" aria-modal="true" aria-labelledby="completion-title">
+        <div class="completion-card">
+          <span class="completion-spark" aria-hidden="true">✦</span>
+          <p class="eyebrow">BEAUTIFULLY DONE</p>
+          <h2 id="completion-title">Picture complete!</h2>
+          <p id="completion-summary"></p>
+          <p id="best-time"></p>
+          <div class="completion-actions">
+            <button type="button" class="button" id="completion-gallery">Choose another picture</button>
+            <button type="button" class="button button-primary" id="completion-again">Play again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
