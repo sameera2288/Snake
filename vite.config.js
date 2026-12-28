@@ -46,6 +46,7 @@ export default defineConfig(({ command, mode }) => {
           mahjong: resolve(import.meta.dirname, 'mahjong/index.html'),
           sudoku: resolve(import.meta.dirname, 'sudoku/index.html'),
           jigsaw: resolve(import.meta.dirname, 'jigsaw/index.html'),
+          nonogram: resolve(import.meta.dirname, 'nonogram/index.html'),
         },
       },
     },

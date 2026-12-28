@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff7ed" />
+    <meta name="description" content="Solve number clues and reveal original pixel-art pictures in PLAYBOX Nonogram." />
+    <title>Nonogram - PLAYBOX</title>
+  </head>
+  <body>
+    <main class="nonogram-app">
+      <header class="topbar">
+        <a class="brand" id="arcade-link" href="#">PLAYBOX</a>
+        <div class="brand-title"><span>PIXEL LOGIC CLUB</span><h1>Nonogram</h1></div>
+        <div class="stats">
+          <div><small>TIME</small><strong id="timer">00:00</strong></div>
+          <div><small>MISTAKES</small><strong id="mistakes">0</strong></div>
+          <div><small>PROGRESS</small><strong id="progress">0%</strong></div>
+        </div>
+      </header>
+
+      <section id="gallery-screen" class="gallery panel" aria-labelledby="gallery-title">
+        <div class="section-head">
+          <div><p class="eyebrow">A LITTLE LOGIC, A LITTLE ART</p><h2 id="gallery-title">Choose a picture</h2></div>
+          <label class="difficulty">Grid size
+            <select id="difficulty">
+              <option value="beginner">Beginner · 5×5</option>
+              <option value="easy">Easy · 10×10</option>
+              <option value="medium" selected>Medium · 15×15</option>
+              <option value="hard">Hard · 20×20</option>
+              <option value="expert">Expert · 25×25</option>
+            </select>
+          </label>
+        </div>
+        <nav class="categories" id="categories" aria-label="Puzzle categories"></nav>
+        <div class="puzzle-gallery" id="puzzle-gallery"></div>
+        <div class="gallery-footer"><p id="selection-label" aria-live="polite">Choose a picture to begin.</p><button class="button primary" id="start" disabled>Start puzzle</button></div>
+      </section>
+
+      <section id="game-screen" class="game-screen" hidden aria-label="Nonogram puzzle">
+        <div class="toolbar panel">
+          <div class="puzzle-name"><strong id="puzzle-title"></strong><span id="puzzle-info"></span></div>
+          <div class="actions">
+            <button class="button" id="undo" aria-label="Undo">↶ Undo</button>
+            <button class="button" id="redo" aria-label="Redo">↷ Redo</button>
+            <button class="button" id="hint">Hint</button>
+            <button class="button" id="pause">Pause</button>
+            <button class="button" id="restart">Restart</button>
+            <button class="button" id="new-puzzle">New puzzle</button>
+          </div>
+        </div>
+        <div class="game-options panel">
+          <div class="mode-switch" role="group" aria-label="Cell input mode">
+            <button type="button" class="mode-choice active" data-mode="fill" aria-pressed="true">■ Fill</button>
+            <button type="button" class="mode-choice" data-mode="empty" aria-pressed="false">✕ Mark X</button>
+          </div>
+          <label class="mistake-setting"><input id="highlight-mistakes" type="checkbox" checked /> Highlight mistakes</label>
+          <span id="status-message" aria-live="polite">Use the clues to uncover the picture.</span>
+        </div>
+        <div class="board-scroll panel" id="board-scroll">
+          <div class="board" id="board" role="grid" aria-label="Nonogram board"></div>
+        </div>
+        <p class="help">Click or tap to mark a square. Right-click marks X. Drag to paint a run of cells.</p>
+        <div id="paused" class="paused" hidden>Paused <button class="button primary" id="resume">Resume</button></div>
+      </section>
+
+      <section id="completion" class="completion" hidden role="dialog" aria-modal="true" aria-labelledby="completion-title">
+        <div class="completion-card">
+          <div id="reveal-art" class="reveal-art" aria-label="Completed pixel art"></div>
+          <p class="eyebrow">PUZZLE COMPLETE</p><h2 id="completion-title"></h2>
+          <p id="completion-summary"></p><p id="best-time"></p>
+          <div class="completion-actions"><button class="button" id="completion-gallery">Puzzle gallery</button><button class="button primary" id="completion-next">Another puzzle</button></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

@@ -53,6 +53,15 @@ export const GAMES = [
     frameUrl: 'jigsaw/index.html',
   },
   {
+    id: 'nonogram',
+    title: 'Nonogram',
+    category: 'Puzzle',
+    description: 'Crack the number clues and uncover charming pixel-art pictures.',
+    icon: 'grid',
+    accent: 'pink',
+    frameUrl: 'nonogram/index.html',
+  },
+  {
     id: 'block-puzzle',
     title: 'Block Puzzle',
     category: 'Puzzle',
