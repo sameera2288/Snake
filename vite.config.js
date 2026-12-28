@@ -47,6 +47,7 @@ export default defineConfig(({ command, mode }) => {
           sudoku: resolve(import.meta.dirname, 'sudoku/index.html'),
           jigsaw: resolve(import.meta.dirname, 'jigsaw/index.html'),
           nonogram: resolve(import.meta.dirname, 'nonogram/index.html'),
+          wordsearch: resolve(import.meta.dirname, 'wordsearch/index.html'),
         },
       },
     },

@@ -62,6 +62,15 @@ export const GAMES = [
     frameUrl: 'nonogram/index.html',
   },
   {
+    id: 'word-search',
+    title: 'Word Search',
+    category: 'Puzzle',
+    description: 'Hunt for hidden words in a colorful letter grid.',
+    icon: 'grid',
+    accent: 'gold',
+    frameUrl: 'wordsearch/index.html',
+  },
+  {
     id: 'block-puzzle',
     title: 'Block Puzzle',
     category: 'Puzzle',

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff8e9" />
+    <meta name="description" content="Find hidden words in a colorful PLAYBOX Word Search puzzle." />
+    <title>Word Search - PLAYBOX</title>
+  </head>
+  <body>
+    <main class="wordsearch-app">
+      <header class="topbar">
+        <a class="brand" id="arcade-link" href="#">PLAYBOX</a>
+        <div class="brand-title"><span>LETTER HUNT CLUB</span><h1>Word Search</h1></div>
+        <div class="stats" aria-live="polite">
+          <div><small>FOUND</small><strong id="counter">0 / 5</strong></div>
+          <div><small>TIME</small><strong id="timer">00:00</strong></div>
+        </div>
+      </header>
+
+      <section id="setup-screen" class="setup panel" aria-labelledby="setup-title">
+        <div class="section-head">
+          <div><p class="eyebrow">PICK A THEME, FIND THE WORDS</p><h2 id="setup-title">Choose your word hunt</h2></div>
+          <label class="difficulty">Difficulty
+            <select id="difficulty">
+              <option value="beginner">Beginner · 6×6 · 5 words</option>
+              <option value="easy">Easy · 8×8 · 8 words</option>
+              <option value="medium" selected>Medium · 10×10 · 12 words</option>
+              <option value="hard">Hard · 12×12 · 16 words</option>
+              <option value="expert">Expert · 15×15 · 20 words</option>
+            </select>
+          </label>
+        </div>
+        <div class="category-grid" id="categories" aria-label="Word categories"></div>
+        <div class="setup-footer"><p id="setup-message" aria-live="polite">Choose a category to start playing.</p><button class="button primary" id="start" disabled>Start word hunt</button></div>
+      </section>
+
+      <section id="game-screen" class="game-screen" hidden aria-label="Word Search game">
+        <div class="toolbar panel">
+          <div class="puzzle-name"><strong id="puzzle-title"></strong><span id="puzzle-info"></span></div>
+          <div class="actions">
+            <button class="button" id="hint">Hint</button>
+            <button class="button" id="pause">Pause</button>
+            <button class="button" id="restart">Restart</button>
+            <button class="button" id="new-game">New Game</button>
+            <button class="button" id="change-category">Categories</button>
+          </div>
+        </div>
+        <div class="play-layout">
+          <section class="board-panel panel">
+            <div class="board-topline"><span>Find each word in the grid</span><span id="progress-label">0% found</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Words found" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-bar"></span></div>
+            <div id="board-scroll" class="board-scroll"><div id="board" class="board" role="grid" aria-label="Word Search letter grid"></div></div>
+            <p class="help">Drag in a straight line in any direction. Release to check your word.</p>
+            <p id="status-message" class="status-message" aria-live="polite">Happy hunting!</p>
+          </section>
+          <aside class="word-panel panel" aria-labelledby="word-list-title">
+            <div class="word-panel-heading"><div><p class="eyebrow">YOUR TARGETS</p><h2 id="word-list-title">Word list</h2></div><span id="list-counter">0 / 5</span></div>
+            <ul id="word-list" class="word-list"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <div id="paused" class="paused" hidden role="dialog" aria-modal="true" aria-label="Game paused">
+        <div class="pause-card"><span aria-hidden="true">⏸</span><h2>Taking a break?</h2><p>Your timer is paused.</p><button class="button primary" id="resume">Resume game</button></div>
+      </div>
+      <section id="completion" class="completion" hidden role="dialog" aria-modal="true" aria-labelledby="completion-title">
+        <div class="completion-card"><div class="finish-art" aria-hidden="true">🎉</div><p class="eyebrow">WORD HUNT COMPLETE</p><h2 id="completion-title">Amazing work!</h2><p id="completion-summary"></p><p id="best-time"></p><div class="completion-actions"><button class="button" id="completion-categories">Choose category</button><button class="button primary" id="completion-next">Play again</button></div></div>
+      </section>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
