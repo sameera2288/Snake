@@ -94,8 +94,8 @@ function updateStats() {
 
 function setBoardSize() {
   if (!puzzle) return;
-  const width = Math.max(220, $('#board-scroll').clientWidth - 20);
-  const cellSize = Math.max(18, Math.min(46, Math.floor(width / puzzle.difficulty.size)));
+  const width = Math.max(0, $('#board-scroll').clientWidth - 24);
+  const cellSize = Math.max(18, Math.min(62, Math.floor(width / puzzle.difficulty.size)));
   board.style.setProperty('--size', puzzle.difficulty.size);
   board.style.setProperty('--cell-size', `${cellSize}px`);
 }

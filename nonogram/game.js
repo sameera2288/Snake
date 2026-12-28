@@ -172,8 +172,8 @@ function formatTime(seconds) {
 }
 
 function updateBoardSize() {
-  const available = Math.min(window.innerWidth - 68, 900);
-  const cellSize = Math.max(19, Math.min(38, (available - 62) / difficulty.size));
+  const available = Math.min(window.innerWidth - 68, board.parentElement.clientWidth - 54, 1100);
+  const cellSize = Math.max(18, Math.min(46, (available - 62) / difficulty.size));
   board.style.setProperty('--cell-size', `${cellSize}px`);
   board.style.setProperty('--size', difficulty.size);
   board.style.setProperty('--clue-rows', Math.max(...activePuzzle.clues.columns.map((clue) => clue.length)));

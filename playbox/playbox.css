@@ -170,11 +170,11 @@ main { overflow: visible; }
 footer { min-height: 110px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px clamp(20px, 5vw, 72px); border-top: 1px solid var(--border); background: var(--surface); }
 .footer-brand { font-size: 16px; } footer p { color: var(--muted); font-size: 13px; }
 
-.player-page { min-height: 100vh; background: var(--bg); }
-.player-header { height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--border); background: var(--surface); }
+.player-page { display: flex; height: 100vh; height: 100dvh; min-height: 0; flex-direction: column; overflow: hidden; background: var(--bg); }
+.player-header { flex: 0 0 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--border); background: var(--surface); }
 .player-back { font-size: 14px; font-weight: 850; color: var(--accent); }
 .player-title { display: flex; flex-direction: column; align-items: end; text-transform: capitalize; } .player-title span { color: var(--muted); font-size: 10px; text-transform: uppercase; } .player-title strong { font-size: 15px; }
-.player-shell { position: relative; width: min(1100px, calc(100% - 32px)); height: min(78vh, 820px); min-height: 500px; margin: 24px auto; display: grid; place-items: center; overflow: visible; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.player-shell { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; width: calc(100% - clamp(16px, 3vw, 48px)); margin: 12px auto 16px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
 .player-state { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; justify-items: center; padding: 24px; border-radius: inherit; background: var(--surface); text-align: center; }
 .player-state[hidden] { display: none; }
 .player-state h1 { margin: 12px 0 0; font-size: clamp(22px, 4vw, 32px); }
@@ -219,7 +219,8 @@ footer { min-height: 110px; display: flex; align-items: center; justify-content:
   .theme-grid { grid-template-columns: repeat(2, 1fr); }
   .preview-content { grid-template-columns: 1fr 120px; }
   footer { flex-direction: column; justify-content: center; }
-  .player-shell { height: 72vh; min-height: 420px; }
+  .player-header { flex-basis: 62px; }
+  .player-shell { margin-top: 8px; margin-bottom: 10px; }
 }
 
 @media (max-width: 460px) {

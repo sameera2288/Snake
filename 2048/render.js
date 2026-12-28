@@ -57,8 +57,8 @@ export function renderBoard(element, board, merges = []) {
     tile.setAttribute('aria-label', `${TILE_LABELS[value] || value} tile`);
     tile.textContent = String(value);
 
-    tile.style.left = `calc(${column * 25}% + ${column * gap * 0.75}px)`;
-    tile.style.top = `calc(${row * 25}% + ${row * gap * 0.75}px)`;
+    tile.style.left = `calc(${column * 25}% + ${column * gap * 0.25}px)`;
+    tile.style.top = `calc(${row * 25}% + ${row * gap * 0.25}px)`;
     tile.style.width = `calc(25% - ${gap * 0.75}px)`;
     tile.style.height = `calc(25% - ${gap * 0.75}px)`;
     tileLayer.append(tile);

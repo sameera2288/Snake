@@ -16,6 +16,7 @@ import {
 import './style.css';
 
 const boardElement = document.querySelector('#board');
+const boardScroll = document.querySelector('#board-scroll');
 const remainingElement = document.querySelector('#remaining');
 const timerElement = document.querySelector('#timer');
 const messageElement = document.querySelector('#game-message');
@@ -97,8 +98,9 @@ function tileMarkup(tile, board) {
   const selected = tile.tileId === game.selectedId;
   const hint = game.hintIds.includes(tile.tileId);
   const unavailable = !status.free;
-  const x = 35 + tile.x * 69 + tile.z * 4;
-  const y = 44 + tile.y * 70 - tile.z * 11;
+  const scale = Number(boardElement.style.getPropertyValue('--board-scale')) || 1;
+  const x = (35 + tile.x * 69 + tile.z * 4) * scale;
+  const y = (44 + tile.y * 70 - tile.z * 11) * scale;
   const theme = getTheme(themeId);
   const modifiers = [
     unavailable ? 'unavailable' : '',
@@ -148,6 +150,10 @@ function hideMessage() {
 }
 
 function renderBoard(board = game.board) {
+  const scale = Math.max(.25, Math.min(1.35, (boardScroll.clientWidth - 16) / 920, (boardScroll.clientHeight - 16) / 630));
+  boardElement.style.setProperty('--board-scale', String(scale));
+  boardElement.style.width = `${920 * scale}px`;
+  boardElement.style.height = `${630 * scale}px`;
   boardElement.innerHTML = board.map((tile) => tileMarkup(tile, board)).join('');
   remainingElement.textContent = String(board.length);
   timerElement.textContent = formatTime(game.seconds);
@@ -342,3 +348,4 @@ window.setInterval(() => {
     timerElement.textContent = formatTime(game.seconds);
   }
 }, 1000);
+new ResizeObserver(() => renderBoard()).observe(boardScroll);

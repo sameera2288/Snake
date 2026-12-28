@@ -324,9 +324,14 @@ document.addEventListener('visibilitychange', () => {
 
 // ---- Layout ---------------------------------------------------------------
 function fitBoard() {
-  const avail = Math.min(window.innerWidth - 40, window.innerHeight * 0.58, 480);
+  const touchLayout = window.matchMedia('(pointer: coarse), (max-width: 700px)').matches;
+  const avail = Math.min(
+    boardWrap.parentElement.clientWidth - 24,
+    window.innerHeight * (touchLayout ? 0.42 : 0.68),
+    820,
+  );
   const size = Math.max(240, Math.floor(avail));
-  boardWrap.style.width = `${size + 12}px`;
+  boardWrap.style.width = `${size + 20}px`;
   canvas.style.width = `${size}px`;
   canvas.style.height = `${size}px`;
 }

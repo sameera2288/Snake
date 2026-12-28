@@ -33,12 +33,14 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  padding: 20px 8px;
+  min-height: 100dvh;
+  padding: 12px;
 }
 
 #game-root {
   width: 100%;
-  max-width: 520px;
+  max-width: 1280px;
+  min-height: calc(100dvh - 24px);
   margin-block: auto;
   display: flex;
   flex-direction: column;

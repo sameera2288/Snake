@@ -12,10 +12,13 @@
 * { box-sizing: border-box; }
 
 body {
-  min-width: 300px;
+  min-width: 280px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
-  padding: 28px 20px 36px;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 2vh, 24px) clamp(12px, 3vw, 28px);
   background:
     radial-gradient(ellipse at 12% 2%, rgba(255, 227, 155, .27), transparent 34%),
     radial-gradient(ellipse at 96% 82%, rgba(246, 202, 142, .2), transparent 30%),
@@ -24,8 +27,8 @@ body {
 
 button { font: inherit; }
 
-.game-shell { width: min(100%, 480px); margin: 0 auto; }
-.game-header { margin-bottom: 20px; }
+.game-shell { width: min(100%, 760px); margin: auto; }
+.game-header { margin-bottom: clamp(10px, 2vh, 20px); }
 .title-row, .intro-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .eyebrow { margin: 0 0 2px; color: #9c8b72; font-size: 11px; font-weight: 800; letter-spacing: .14em; }
 h1 { margin: 0; color: #695b4b; font: 800 64px/.95 'Trebuchet MS', Arial, sans-serif; letter-spacing: -3px; }
@@ -70,7 +73,7 @@ h1 { margin: 0; color: #695b4b; font: 800 64px/.95 'Trebuchet MS', Arial, sans-s
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(4, 1fr);
   gap: var(--gap);
-  width: min(100%, 440px);
+  width: min(100%, 560px, calc(100dvh - 300px));
   aspect-ratio: 1;
   margin: 0 auto;
   padding: var(--gap);
@@ -135,11 +138,11 @@ h1 { margin: 0; color: #695b4b; font: 800 64px/.95 'Trebuchet MS', Arial, sans-s
 .overlay-card p { margin: 0 auto 18px; color: #877966; font-size: 14px; line-height: 1.5; }
 .overlay-actions { justify-content: center; }
 
-.controls-hint { margin: 19px 0 0; color: #887a68; font-size: 12px; line-height: 1.6; text-align: center; }
+.controls-hint { margin: 12px 0 0; color: #887a68; font-size: 12px; line-height: 1.6; text-align: center; }
 .controls-hint strong { color: #655743; }
 .controls-hint > span:first-child, .controls-hint > span:nth-of-type(2) { color: #a68a58; }
 .hint-divider { padding: 0 5px; color: #c2b6a3; }
-.game-note { margin: 16px 0 0; color: #948875; font-size: 12px; line-height: 1.6; }
+.game-note { margin: 10px 0 0; color: #948875; font-size: 12px; line-height: 1.6; }
 .game-note strong { color: #796a56; }
 
 @media (max-width: 430px) {
@@ -152,6 +155,12 @@ h1 { margin: 0; color: #695b4b; font: 800 64px/.95 'Trebuchet MS', Arial, sans-s
   .game-actions { gap: 6px; }
   .button { min-height: 36px; padding: 0 10px; font-size: 11px; }
   :root { --gap: 9px; }
+}
+
+@media (max-height: 620px) {
+  .game-note { display: none; }
+  .board { width: min(100%, 560px, calc(100dvh - 250px)); }
+  .intro-row { margin-top: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -90,8 +90,8 @@ function setStats() {
 
 function setCanvasGeometry() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const availableWidth = Math.max(260, Math.floor(document.querySelector('#workspace-scroll').clientWidth - 8));
-  const width = Math.min(760, availableWidth);
+  const availableWidth = Math.max(1, Math.floor(document.querySelector('#workspace-scroll').clientWidth - 8));
+  const width = Math.min(1100, availableWidth);
   const margin = 12;
   const innerWidth = width - margin * 2;
   const aspect = activeImage.naturalWidth / activeImage.naturalHeight;
